@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .arrow {
+      width: 20px;
+    }
+
+    .general {
+      border: 1px solid black;
+      width: 500px;
+      display: flex;
+      padding-left: 30px;
+      height: 200px;
+      gap: 10px;
+      border-radius: 10px;
+      flex-direction: column;
+    }
+
+    h1 {
+      font-size: 25px;
+    }
+
+    .row {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .plus {
+      width: 20px;
+    }
+
+    input {
+      border: none;
+      padding: 5px;
+    }
+
+    .div {
+      width: 300px;
+      height: 100px;
+      overflow: scroll;
+    }
+
+    .bt {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1px solid black;
+    }
+  </style>
+  <body>
+    <div class="container">
+      <div class="general">
+        <h1>
+          Task Inbox
+          <img
+            src="https://www.iconpacks.net/icons/2/free-arrow-down-icon-3101-thumb.png"
+            alt=""
+            class="arrow"
+          />
+        </h1>
+        <div class="div"></div>
+
+        <div class="row">
+          <img
+            src="https://icons.veryicon.com/png/o/miscellaneous/o2o-middle-school-project/plus-104.png"
+            alt=""
+            class="plus"
+          />
+          <input type="text" placeholder="New task" />
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const gen = document.querySelector(".general");
+    const pls = document.querySelector(".plus");
+    const input = document.querySelector("input");
+    const dv = document.querySelector(".div");
+
+    pls.addEventListener("click", function () {
+      let newTask = document.createElement("div");
+      newTask.classList.add("task");
+      newTask.addEventListener("click", function () {
+        newTask.style.textDecoration = "line-through";
+      });
+      newTask.innerHTML = `<span>${input.value}</span>`;
+      dv.appendChild(newTask);
+
+      input.value = "";
+    });
+  </script>
+</html>
